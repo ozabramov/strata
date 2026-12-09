@@ -1,0 +1,23 @@
+name: Scripts test
+
+# Forgejo copy of .github/workflows/scripts-test.yml (see .forgejo/README.md). Kept the same except for the runner
+# and the paths of this file.
+
+on:
+  pull_request:
+    paths:
+      - '.github/scripts/**'
+      - '.forgejo/workflows/scripts-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  node-test:
+    runs-on: [self-hosted, linux, tct]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test .github/scripts/item-check.test.js
