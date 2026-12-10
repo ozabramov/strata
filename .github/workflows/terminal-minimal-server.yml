@@ -1,7 +1,9 @@
 name: Minimal serving runtime
 
 on:
+  # Branch pushes are tested through their pull request; a push trigger on every branch ran each commit twice.
   push:
+    branches: [main]
     paths:
       - .github/workflows/terminal-minimal-server.yml
       - requirements.txt
@@ -27,6 +29,11 @@ on:
 
 permissions:
   contents: read
+
+# A newer commit on the same pull request replaces the run in progress; runs on main are never cancelled.
+concurrency:
+  group: terminal-minimal-server-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   fake-engine:
